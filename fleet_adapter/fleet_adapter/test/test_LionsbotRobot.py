@@ -210,12 +210,11 @@ def test_dock_sends_the_reverse_of_the_arrival_heading():
     transform = FakeTransform()
     robot = make_robot(transform)
     robot.graph = MagicMock()
-    robot.graph.get_waypoint.return_value = MagicMock(
-        location=[19.0, -23.5], charger=True, waypoint_name='charging_1')
+    robot.graph.find_waypoint.return_value = MagicMock(
+        location=[19.0, -23.5], charger=True)
     robot.api.send_docking_command.return_value = True
     robot.api.dock_robot.return_value = CommandResult.SUCCESS
-    dock_destination = MagicMock(
-        map='L8', position=[19.0, -23.5, -1.0], graph_index=7)
+    dock_destination = MagicMock(map='L8', position=[19.0, -23.5, -1.0])
     execution = MagicMock()
 
     robot._dock_worker('charging_1', 'test', dock_destination, execution)
@@ -226,30 +225,5 @@ def test_dock_sends_the_reverse_of_the_arrival_heading():
     assert content.y == pytest.approx(-235.0)
     assert content.heading == pytest.approx(
         MapTransform.wrap_orientation(-1.0 + math.pi))
-    robot._finish_execution.assert_called_once_with(execution)
-    robot._fail_execution.assert_not_called()
-
-
-def test_dock_uses_the_destination_waypoint_when_dock_name_is_not_one():
-    # A dock lane's dock_name is free text; on BCA it is a MiR mission JSON.
-    transform = FakeTransform()
-    robot = make_robot(transform)
-    robot.graph = MagicMock()
-    robot.graph.find_waypoint.return_value = None
-    robot.graph.get_waypoint.return_value = MagicMock(
-        location=[19.0, -23.5], charger=True, waypoint_name='L13_charger')
-    robot.api.send_docking_command.return_value = True
-    robot.api.dock_robot.return_value = CommandResult.SUCCESS
-    dock_destination = MagicMock(
-        map='L8', position=[19.0, -23.5, -1.0], graph_index=12)
-    execution = MagicMock()
-
-    robot._dock_worker(
-        '{"mission_name": "rmf_dock_and_charge"}', 'test',
-        dock_destination, execution)
-
-    robot.graph.get_waypoint.assert_called_once_with(12)
-    content = robot.api.send_docking_command.call_args.kwargs['content']
-    assert content.name == 'L13_charger'
     robot._finish_execution.assert_called_once_with(execution)
     robot._fail_execution.assert_not_called()

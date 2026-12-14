@@ -1383,21 +1383,12 @@ class LionsbotRobot:
             source: str,
             dock_destination,
             execution):
-        # A dock lane's dock_name is free text (on BCA it is a MiR mission
-        # JSON), so when RMF gives the destination, dock at its waypoint.
-        if dock_destination is not None and \
-                dock_destination.graph_index is not None:
-            dock_waypoint = self.graph.get_waypoint(
-                dock_destination.graph_index)
-        else:
-            dock_waypoint = self.graph.find_waypoint(dock_name)
+        dock_waypoint = self.graph.find_waypoint(dock_name)
         if dock_waypoint is None:
             self._fail_execution(
                 execution,
                 f'Unable to find dock waypoint [{dock_name}]')
             return
-        if dock_waypoint.waypoint_name:
-            dock_name = dock_waypoint.waypoint_name
 
         self.node.get_logger().info(
             f'_dock_worker() for [{self.name}] dock=[{dock_name}] '
