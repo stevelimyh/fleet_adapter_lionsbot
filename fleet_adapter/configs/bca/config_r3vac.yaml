@@ -1,4 +1,4 @@
-# LionsBot R5 at BCA, launched by ELEVATE with launch/fleet_adapter.launch.xml.
+# LionsBot R3 VAC at BCA, launched by ELEVATE with launch/fleet_adapter.launch.xml.
 # Replace every value marked REPLACE before uploading.
 
 # One entry per RMF level the robot works on. Left empty, the adapter stops at
@@ -47,11 +47,15 @@ map_transform:
       ty_pixels: -580.0169954
 
 rmf_fleet:
-  # Must match the fleet name registered for this adapter on ELEVATE.
-  name: r5
+  # Must match the fleet name registered for this adapter on ELEVATE. r3vac is
+  # the name the setup tool's init gives an R3 VAC fleet.
+  name: r3vac
+  # The R3SCP values (config_template.yaml table, configs/office_new/
+  # config_r3scp.yaml): the repository has none for the R3 VAC, which is
+  # similar. RMF uses them only to plan and time moves.
   limits:
-    linear: [0.2, 0.03]
-    angular: [0.1, 0.1]
+    linear: [0.15, 0.025]
+    angular: [0.15, 0.3]
   profile:
     footprint: 0.5
     vicinity: 0.6
@@ -97,8 +101,9 @@ experimental:
 robots:
   # REPLACE the key with the LionsBot robot name. The RMF robot name, which
   # must match the robot name registered on ELEVATE, is rmf_name if set,
-  # otherwise this key with dashes as underscores (R5SCR_DV30019).
-  R5SCR-DV30019:
+  # otherwise this key with dashes as underscores (R3VAC-B00218 becomes
+  # R3VAC_B00218).
+  R3VAC-REPLACE:
     robot_config:
       uuid: REPLACE_ROBOT_UUID
       max_delay: 15.0
