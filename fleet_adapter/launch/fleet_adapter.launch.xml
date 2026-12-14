@@ -8,7 +8,7 @@
   <arg name="map_name" default="bca" description="The building map name."/>
   <arg name="graph_idx" default="1" description="The nav graph index this fleet navigates on."/>
   <arg name="config_file"
-       default="$(find-pkg-share fleet_adapter)/configs/bca/config_r5.yaml"
+       default="$(find-pkg-share fleet_adapter)/configs/bca/config_r3vac.yaml"
        description="The fleet config."/>
   <arg name="dock_summary_file"
        default="$(find-pkg-share fleet_adapter)/maps/bca/dock_summary.yaml"
