@@ -17,6 +17,11 @@ setup(
             glob(os.path.join('launch', 'docker-compose.yaml'))),
         (os.path.join('share', package_name, 'configs', 'visualization'),
             glob(os.path.join('configs', 'visualization', '*.rviz'))),
+        # Read by launch/fleet_adapter.launch.xml from the install space.
+        (os.path.join('share', package_name, 'configs', 'bca'),
+            glob(os.path.join('configs', 'bca', '*.yaml'))),
+        (os.path.join('share', package_name, 'maps', 'bca'),
+            glob(os.path.join('maps', 'bca', 'dock_summary.yaml'))),
     ],
     install_requires=[
         'setuptools',
