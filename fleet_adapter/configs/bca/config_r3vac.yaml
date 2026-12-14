@@ -1,11 +1,11 @@
 # LionsBot R3 VAC at BCA, launched by ELEVATE with launch/fleet_adapter.launch.xml.
-# Replace every value marked REPLACE before uploading.
 
 # One entry per RMF level the robot works on. Left empty, the adapter stops at
 # start instead of placing the robot wrongly.
 #
 # transform_values: the Traffic Editor layer alignment of the LionsBot map on
-# that BCA level.
+# that BCA level, written by tools/lb_rmf_setup export. L14 is the same floor
+# plan and robot map scan as L13, so it has L13's values.
 # level_transform: BCA's reference level is L1 (the first level; the building
 # file sets no reference_level_name), and RMF puts every other level's nav
 # graph in L1's frame using fiducials F1-F3, so every level here needs one.
@@ -15,10 +15,10 @@
 map_transform:
   L13:
     transform_values:
-      rotation_degrees: ~  # REPLACE
-      scale: ~             # REPLACE (metres per LionsBot map pixel)
-      tx_meters: ~         # REPLACE
-      ty_meters: ~         # REPLACE
+      rotation_degrees: 180.8
+      scale: 0.049489
+      tx_meters: 60.2452
+      ty_meters: 46.9918
     level_transform:
       scale: 0.01747961252
       tx_pixels: 2786.386504
@@ -26,10 +26,10 @@ map_transform:
   # PL4 serves L1, L7 and L13.
   L7:
     transform_values:
-      rotation_degrees: ~  # REPLACE
-      scale: ~             # REPLACE
-      tx_meters: ~         # REPLACE
-      ty_meters: ~         # REPLACE
+      rotation_degrees: 181.426
+      scale: 0.049951
+      tx_meters: 71.1805
+      ty_meters: 47.9402
     level_transform:
       scale: 0.02478736003
       tx_pixels: 1674.286924
@@ -37,10 +37,10 @@ map_transform:
   # Only MockLift serves L14 (from L13).
   L14:
     transform_values:
-      rotation_degrees: ~  # REPLACE
-      scale: ~             # REPLACE
-      tx_meters: ~         # REPLACE
-      ty_meters: ~         # REPLACE
+      rotation_degrees: 180.8
+      scale: 0.049489
+      tx_meters: 60.2452
+      ty_meters: 46.9918
     level_transform:
       scale: 0.01747961252
       tx_pixels: 2786.386504
@@ -117,11 +117,12 @@ robots:
         waypoint: L13_charger
       robot_state_update_frequency: 10
       start:
-        # Used only if the robot is not localized when the adapter starts.
+        # Used only if the robot is not localized when the adapter starts:
+        # charging_348, the dock on the L13 robot map (pixels, radians).
         localization_starting_point:
-          x: 0.0        # REPLACE
-          y: 0.0        # REPLACE
-          heading: 0.0  # REPLACE
+          x: 526.0
+          y: 356.0
+          heading: 3.11205587154607
         rmf_level: L13
         robot_map_name: BCA
         robot_map_level: L13
