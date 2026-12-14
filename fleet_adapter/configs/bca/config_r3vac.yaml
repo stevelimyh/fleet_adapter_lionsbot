@@ -99,13 +99,12 @@ experimental:
   lift_commands: false
 
 robots:
-  # REPLACE the key with the LionsBot robot name. The RMF robot name, which
-  # must match the robot name registered on ELEVATE, is rmf_name if set,
-  # otherwise this key with dashes as underscores (R3VAC-B00218 becomes
-  # R3VAC_B00218).
-  R3VAC-REPLACE:
+  # The LionsBot robot serial. The RMF robot name, which must match the robot
+  # name registered on ELEVATE, is rmf_name if set, otherwise this key with
+  # dashes as underscores: R3VAC_B00218.
+  R3VAC-B00218:
     robot_config:
-      uuid: REPLACE_ROBOT_UUID
+      uuid: f01e99e4-d676-4941-a374-afc2f0be6b7d
       max_delay: 15.0
       navigation:
         max_retries: 5
@@ -124,13 +123,13 @@ robots:
           y: 0.0        # REPLACE
           heading: 0.0  # REPLACE
         rmf_level: L13
-        robot_map_name: REPLACE_LIONSBOT_L13_MAP_NAME
-        robot_map_level: REPLACE_LIONSBOT_L13_MAP_LEVEL
+        robot_map_name: BCA
+        robot_map_level: L13
       # The LionsBot map of each other level, used after a lift trip.
       robot_maps:
         L7:
-          name: REPLACE_LIONSBOT_L7_MAP_NAME
-          level: REPLACE_LIONSBOT_L7_MAP_LEVEL
+          name: BCA
+          level: L7
         L14:
-          name: REPLACE_LIONSBOT_L14_MAP_NAME
-          level: REPLACE_LIONSBOT_L14_MAP_LEVEL
+          name: BCA
+          level: L14
