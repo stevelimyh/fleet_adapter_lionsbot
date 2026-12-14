@@ -1,0 +1,91 @@
+# LionsBot R5 at BCA, launched by ELEVATE with launch/fleet_adapter.launch.xml.
+# Replace every value marked REPLACE before uploading.
+
+# One entry per RMF level the robot works on, from the Traffic Editor layer
+# alignment of the LionsBot map on that BCA level (or tools/lb_rmf_setup).
+# Left empty, the adapter stops at start instead of placing the robot wrongly.
+map_transform:
+  L13:
+    transform_values:
+      rotation_degrees: ~  # REPLACE
+      scale: ~             # REPLACE (metres per LionsBot map pixel)
+      tx_meters: ~         # REPLACE
+      ty_meters: ~         # REPLACE
+  # Add L7 and L14 the same way for lift runs.
+
+rmf_fleet:
+  # Must match the fleet name registered for this adapter on ELEVATE.
+  name: r5
+  limits:
+    linear: [0.2, 0.03]
+    angular: [0.1, 0.1]
+  profile:
+    footprint: 0.5
+    vicinity: 0.6
+  mechanical_system:
+    mass: 80.0
+    moment_of_inertia: 20.0
+    friction_coefficient: 0.2
+  battery_system:
+    voltage: 24.0
+    capacity: 40.0
+    charging_current: 26.4
+  ambient_system:
+    power: 20.0
+  tool_system:
+    power: 760.0
+  account_for_battery_drain: true
+  reversible: false
+  recharge_threshold: 0.3
+  recharge_soc: 1.0
+
+  task_capabilities:
+    clean: false
+    delivery: false
+    loop: false
+    # ELEVATE decides where the robot goes after each test.
+    finishing_request: nothing
+  publish_fleet_state: true
+
+  # Read from the environment. On ELEVATE they are exported by the client's
+  # secrets file; never write the real values here.
+  fleet_manager:
+    prefix: api.lionsbot.io
+    user: $LIONSBOT_USER
+    password: $LIONSBOT_PASSWORD
+
+experimental:
+  lift_commands: false
+
+robots:
+  # REPLACE the key with the LionsBot robot name. The RMF robot name, which
+  # must match the robot name registered on ELEVATE, is rmf_name if set,
+  # otherwise this key with dashes as underscores (R5SCR_DV30019).
+  R5SCR-DV30019:
+    robot_config:
+      uuid: REPLACE_ROBOT_UUID
+      max_delay: 15.0
+      navigation:
+        max_retries: 5
+        timeout_grace_sec: 60
+        max_timeout_sec: 120
+        xy_goal_tolerance: 20
+
+    rmf_config:
+      charger:
+        waypoint: L13_charger
+      robot_state_update_frequency: 10
+      start:
+        # Used only if the robot is not localized when the adapter starts.
+        localization_starting_point:
+          x: 0.0        # REPLACE
+          y: 0.0        # REPLACE
+          heading: 0.0  # REPLACE
+        rmf_level: L13
+        robot_map_name: REPLACE_LIONSBOT_L13_MAP_NAME
+        robot_map_level: REPLACE_LIONSBOT_L13_MAP_LEVEL
+      # For lift runs, the LionsBot map of each further level:
+      # robot_maps:
+      #   L7:
+      #     name: <LionsBot L7 map name>
+      #     level: <LionsBot L7 map level>
