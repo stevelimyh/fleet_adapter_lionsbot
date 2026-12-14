@@ -92,11 +92,11 @@ rmf_fleet:
     password: $LIONSBOT_PASSWORD
 
 experimental:
-  # Set to true for lift runs, once LionsBot has enabled lift commands on the
-  # robot and its L7, L13 and L14 maps have the lift (PL4, MockLift) with a
-  # cabin point of the same name. While false, the adapter never moves the
-  # robot into or out of a lift car.
-  lift_commands: false
+  # Needs lift commands enabled on the robot by LionsBot, and its L7, L13 and
+  # L14 maps with the lift (PL4, MockLift) and a cabin point of the same name
+  # inside the car. While false, the adapter never moves the robot into or
+  # out of a lift car.
+  lift_commands: true
 
 robots:
   # The LionsBot robot serial. The RMF robot name, which must match the robot
