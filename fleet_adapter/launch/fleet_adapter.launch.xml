@@ -1,0 +1,21 @@
+<?xml version='1.0' ?>
+
+<!-- Starts only the fleet adapter, for a deployment that already runs RMF core
+     (such as ELEVATE). Its launch server passes map_package_name, map_name and
+     graph_idx. -->
+<launch>
+  <arg name="map_package_name" default="elevate_rmf_demos_maps" description="The package containing the building map."/>
+  <arg name="map_name" default="bca" description="The building map name."/>
+  <arg name="graph_idx" default="1" description="The nav graph index this fleet navigates on."/>
+  <arg name="config_file"
+       default="$(find-pkg-share fleet_adapter)/configs/bca/config_r5.yaml"
+       description="The fleet config."/>
+  <arg name="dock_summary_file"
+       default="$(find-pkg-share fleet_adapter)/maps/bca/dock_summary.yaml"
+       description="The clean zones per fleet."/>
+
+  <node pkg="fleet_adapter"
+        exec="fleet_adapter"
+        args="-c $(var config_file) -n $(find-pkg-share $(var map_package_name))/maps/$(var map_name)/nav_graphs/$(var graph_idx).yaml -d $(var dock_summary_file)"
+        output="both"/>
+</launch>
