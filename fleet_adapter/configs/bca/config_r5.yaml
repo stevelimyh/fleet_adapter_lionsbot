@@ -9,7 +9,9 @@
 # level_transform: BCA's reference level is L1 (the first level; the building
 # file sets no reference_level_name), and RMF puts every other level's nav
 # graph in L1's frame using fiducials F1-F3, so every level here needs one.
-# tools/lb_rmf_setup `export` writes both, on a copy of the BCA building file.
+# These come from the BCA building file alone (tools/lb_rmf_setup
+# fill_level_transform on its fiducials): leave them as they are. `export`
+# fills only transform_values for a level that already has them.
 map_transform:
   L13:
     transform_values:
@@ -18,9 +20,9 @@ map_transform:
       tx_meters: ~         # REPLACE
       ty_meters: ~         # REPLACE
     level_transform:
-      scale: ~             # REPLACE (metres per floor plan pixel)
-      tx_pixels: ~         # REPLACE
-      ty_pixels: ~         # REPLACE
+      scale: 0.01747961252
+      tx_pixels: 2786.386504
+      ty_pixels: -580.0169954
   # PL4 serves L1, L7 and L13.
   L7:
     transform_values:
@@ -29,9 +31,9 @@ map_transform:
       tx_meters: ~         # REPLACE
       ty_meters: ~         # REPLACE
     level_transform:
-      scale: ~             # REPLACE
-      tx_pixels: ~         # REPLACE
-      ty_pixels: ~         # REPLACE
+      scale: 0.02478736003
+      tx_pixels: 1674.286924
+      ty_pixels: -347.0903541
   # Only MockLift serves L14 (from L13).
   L14:
     transform_values:
@@ -40,9 +42,9 @@ map_transform:
       tx_meters: ~         # REPLACE
       ty_meters: ~         # REPLACE
     level_transform:
-      scale: ~             # REPLACE
-      tx_pixels: ~         # REPLACE
-      ty_pixels: ~         # REPLACE
+      scale: 0.01747961252
+      tx_pixels: 2786.386504
+      ty_pixels: -580.0169954
 
 rmf_fleet:
   # Must match the fleet name registered for this adapter on ELEVATE.
