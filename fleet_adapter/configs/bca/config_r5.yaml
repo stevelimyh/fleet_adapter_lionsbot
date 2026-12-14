@@ -1,9 +1,15 @@
 # LionsBot R5 at BCA, launched by ELEVATE with launch/fleet_adapter.launch.xml.
 # Replace every value marked REPLACE before uploading.
 
-# One entry per RMF level the robot works on, from the Traffic Editor layer
-# alignment of the LionsBot map on that BCA level (or tools/lb_rmf_setup).
-# Left empty, the adapter stops at start instead of placing the robot wrongly.
+# One entry per RMF level the robot works on. Left empty, the adapter stops at
+# start instead of placing the robot wrongly.
+#
+# transform_values: the Traffic Editor layer alignment of the LionsBot map on
+# that BCA level.
+# level_transform: BCA's reference level is L1 (the first level; the building
+# file sets no reference_level_name), and RMF puts every other level's nav
+# graph in L1's frame using fiducials F1-F3, so every level here needs one.
+# tools/lb_rmf_setup `export` writes both, on a copy of the BCA building file.
 map_transform:
   L13:
     transform_values:
@@ -11,7 +17,32 @@ map_transform:
       scale: ~             # REPLACE (metres per LionsBot map pixel)
       tx_meters: ~         # REPLACE
       ty_meters: ~         # REPLACE
-  # Add L7 and L14 the same way for lift runs.
+    level_transform:
+      scale: ~             # REPLACE (metres per floor plan pixel)
+      tx_pixels: ~         # REPLACE
+      ty_pixels: ~         # REPLACE
+  # PL4 serves L1, L7 and L13.
+  L7:
+    transform_values:
+      rotation_degrees: ~  # REPLACE
+      scale: ~             # REPLACE
+      tx_meters: ~         # REPLACE
+      ty_meters: ~         # REPLACE
+    level_transform:
+      scale: ~             # REPLACE
+      tx_pixels: ~         # REPLACE
+      ty_pixels: ~         # REPLACE
+  # Only MockLift serves L14 (from L13).
+  L14:
+    transform_values:
+      rotation_degrees: ~  # REPLACE
+      scale: ~             # REPLACE
+      tx_meters: ~         # REPLACE
+      ty_meters: ~         # REPLACE
+    level_transform:
+      scale: ~             # REPLACE
+      tx_pixels: ~         # REPLACE
+      ty_pixels: ~         # REPLACE
 
 rmf_fleet:
   # Must match the fleet name registered for this adapter on ELEVATE.
@@ -55,6 +86,10 @@ rmf_fleet:
     password: $LIONSBOT_PASSWORD
 
 experimental:
+  # Set to true for lift runs, once LionsBot has enabled lift commands on the
+  # robot and its L7, L13 and L14 maps have the lift (PL4, MockLift) with a
+  # cabin point of the same name. While false, the adapter never moves the
+  # robot into or out of a lift car.
   lift_commands: false
 
 robots:
@@ -84,8 +119,11 @@ robots:
         rmf_level: L13
         robot_map_name: REPLACE_LIONSBOT_L13_MAP_NAME
         robot_map_level: REPLACE_LIONSBOT_L13_MAP_LEVEL
-      # For lift runs, the LionsBot map of each further level:
-      # robot_maps:
-      #   L7:
-      #     name: <LionsBot L7 map name>
-      #     level: <LionsBot L7 map level>
+      # The LionsBot map of each other level, used after a lift trip.
+      robot_maps:
+        L7:
+          name: REPLACE_LIONSBOT_L7_MAP_NAME
+          level: REPLACE_LIONSBOT_L7_MAP_LEVEL
+        L14:
+          name: REPLACE_LIONSBOT_L14_MAP_NAME
+          level: REPLACE_LIONSBOT_L14_MAP_LEVEL
