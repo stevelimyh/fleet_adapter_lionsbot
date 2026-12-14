@@ -18,6 +18,7 @@ from datetime import timedelta
 import faulthandler
 import math
 import os
+import re
 import sys
 import tempfile
 import threading
@@ -59,6 +60,24 @@ from .utils.MapTransform import MapTransform
 from .utils.robot_config import rmf_robot_name
 from .utils.robot_config import rmf_robot_names_from_config
 from .utils.robot_config import robot_uuids_from_config
+
+def expand_credential(value: str) -> str:
+    """Resolve a fleet_manager credential written as $NAME or ${NAME}.
+
+    Launchers that do not run run_fleet_adapter.sh (ros2 launch, ELEVATE)
+    pass the config file as is, so the adapter reads the variable itself.
+    Any other value is a literal and is returned unchanged.
+    """
+    match = re.fullmatch(r'\$\{?(\w+)\}?', str(value))
+    if match is None:
+        return str(value)
+    expanded = os.environ.get(match.group(1))
+    if not expanded:
+        raise ValueError(
+            f'fleet_manager credential [{value}]: environment variable '
+            f'{match.group(1)} is not set')
+    return expanded
+
 
 def initialize_map_transform(
         map_transform_config: dict) -> dict[str, MapTransform]:
@@ -858,10 +877,18 @@ def main(argv=sys.argv):
         f'Advertised clean zones: {list(dock_paths.keys())}')
 
     fleet_manager = config_yaml['rmf_fleet']['fleet_manager']
+    try:
+        user = expand_credential(fleet_manager['user'])
+        password = expand_credential(fleet_manager['password'])
+    except ValueError as error:
+        node.get_logger().error(str(error))
+        node.destroy_node()
+        rclpy.shutdown()
+        return 1
     api = RobotAPI(
         fleet_manager['prefix'],
-        fleet_manager['user'],
-        fleet_manager['password'],
+        user,
+        password,
         robot_uuids=robot_uuids,
     )
 
